@@ -3,7 +3,7 @@ name: Gitleaks
 on:
   pull_request:
   push:
-    branches: [test-github-actions]
+    branches: [main, test-github-actions]
   workflow_dispatch:
 
 permissions:

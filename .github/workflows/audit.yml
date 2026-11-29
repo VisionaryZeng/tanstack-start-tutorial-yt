@@ -2,7 +2,7 @@ name: Audit
 
 on:
   push:
-    branches: [test-github-actions]
+    branches: [main, test-github-actions]
   schedule:
     - cron: '0 3 * * 1' # 每周一
   workflow_dispatch:
