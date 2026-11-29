@@ -102,6 +102,7 @@ Server Routes：类似与 SpringBoot 中的 controller，但主要用于外部�
 不要再项目中添加任何的私钥
 取消文件git管理
 git rm --cached FILENAME
+git rm --cached -r DIRECTORY
 
 撤销历史上提交的文件：
 1. 安装git-filter-repo: uv tool install git-filter-repo
@@ -118,6 +119,10 @@ git rm --cached FILENAME
 Sentry 是一个专业的错误监控与性能监控平台
 vite.config.ts 设置 nitro({ rollupConfig: { external: [/^@sentry\//] } }) 告诉构建工具：不要把 Sentry 的 SDK 打包进去
 没有集成  Sentry 的话，可以去掉变成 nitro()
+
+
+本地开发时开VPN需要设置 TUN 模式
+否则会报错：Request path cannot be relayed
 
 
 
