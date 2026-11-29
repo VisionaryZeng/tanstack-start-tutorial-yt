@@ -83,7 +83,8 @@
     "overrides": {
       "@dotenvx/dotenvx>systeminformation": "^5.33.26",
       "axios>follow-redirects": "^1.16.2",
-      "@prisma/config>effect": "^3.22.1"
+      "@prisma/config>effect": "^3.22.1",
+      "ajv>fast-uri": "^3.1.9"
     }
   }
 }
