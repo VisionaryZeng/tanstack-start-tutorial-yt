@@ -26,7 +26,7 @@ jobs:
       OPENROUTER_MODEL: dummy
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 22 # Vite 8 / Prisma 7 需要 Node 20.19+ 或 22.12+
