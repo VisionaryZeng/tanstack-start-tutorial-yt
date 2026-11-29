@@ -1,0 +1,9 @@
+name: custom-config
+queries:
+  - uses: security-extended
+paths-ignore:
+  - '**/routeTree.gen.ts'
+  - 'src/generated/**'
+  - '.output/**'
+  - 'dist/**'
+  - 'node_modules/**'
