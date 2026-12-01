@@ -36,16 +36,16 @@
     "@tanstack/ai-openrouter": "^1.1.2",
     "@tanstack/ai-react": "^1.1.1",
     "@tanstack/react-devtools": "0.10.15",
-    "@tanstack/react-form": "^1.33.5",
+    "@tanstack/react-form": "^1.33.6",
     "@tanstack/react-router": "1.170.46",
     "@tanstack/react-router-devtools": "1.167.4",
-    "@tanstack/react-start": "1.169.7",
-    "ai": "^7.0.183",
-    "better-auth": "^1.7.28",
+    "@tanstack/react-start": "1.170.0",
+    "ai": "^7.0.184",
+    "better-auth": "^1.7.29",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "firecrawl": "^4.54.0",
-    "lucide-react": "^1.81.0",
+    "firecrawl": "^4.57.0",
+    "lucide-react": "^1.83.0",
     "next-themes": "^0.4.6",
     "nitro": "3.0.260610-beta",
     "prisma": "^7.10.1",
@@ -62,7 +62,7 @@
   "devDependencies": {
     "@tanstack/devtools-vite": "0.8.7",
     "@tanstack/eslint-config": "0.5.0",
-    "@tanstack/router-cli": "^1.168.0",
+    "@tanstack/router-cli": "^1.168.1",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.0",
@@ -72,7 +72,7 @@
     "prettier": "^3.10.1",
     "tsx": "^4.21.0",
     "typescript": "^6.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
