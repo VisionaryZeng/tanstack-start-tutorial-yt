@@ -1,8 +1,8 @@
 import { test as base, expect } from '@playwright/test'
 import { resetDb, testDb } from '@tests/helpers/db'
 
-/*let cleanCount = 0
-let disconnectCount = 0*/
+/* let cleanCount = 0
+let disconnectCount = 0 */
 
 export const test = base.extend<{ cleanDb: void }, { disconnectDb: void }>({
   // 每个用例前自动清库（对应 beforeEach(resetDb)）
