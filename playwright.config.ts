@@ -16,7 +16,7 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1, // 共用一个数据库，串行
   retries: process.env.CI ? 1 : 0,
-  reporter: [['list'], ['html', {open: 'never'}]],
+  reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: BASE_URL,
     trace: 'on-first-retry',
@@ -25,7 +25,7 @@ export default defineConfig({
       slowMo: !process.env.E2E_HEADED ? 400 : 0, // 每步放慢 400ms，方便看清
     },
   },
-  projects: [{name: 'chromium', use: {...devices['Desktop Chrome']}}],
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     command: `pnpm exec vite dev --port ${PORT}`,
     url: BASE_URL,
