@@ -2,7 +2,6 @@ import { auth } from '@/lib/auth'
 import { randomUUIDWithoutHyphen } from '@tests/helpers/UUID-util.ts'
 import { TEST_PASSWORD } from '@tests/helpers/env-util.ts'
 
-
 const uniqueUserTestId = () => randomUUIDWithoutHyphen()
 
 function toCookieHeaders(setCookies: string[]) {

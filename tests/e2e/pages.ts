@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test'
 
-
 export async function gotoReady(page: Page, url: string) {
   await page.goto(url)
   await page.locator('html[data-hydrated="true"]').waitFor()
@@ -10,7 +9,7 @@ export async function signUpViaUI(
   page: Page,
   data: { fullName: string; email: string; password: string },
 ) {
-  await gotoReady(page,'/signup')
+  await gotoReady(page, '/signup')
   await page.getByLabel(/^full\s*name$/i).fill(data.fullName)
   await page.getByLabel(/^email$/i).fill(data.email)
   await page.getByLabel(/^password$/i).fill(data.password)
@@ -31,7 +30,7 @@ export async function loginViaUI(
 
 /** 左下角的用户账号入口（点击后展开菜单） */
 export const userMenuTrigger = (page: Page) =>
-    page.getByTestId('user-menu-trigger')
+  page.getByTestId('user-menu-trigger')
 
 /** 登出菜单项 */
 const logoutItem = (page: Page) =>

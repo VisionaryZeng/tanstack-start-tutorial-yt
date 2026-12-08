@@ -6,7 +6,7 @@ import appCss from '../styles.css?url'
 import { ThemeProvider } from '@/components/theme-provider.tsx'
 import { Toaster } from '@/components/ui/sonner.tsx'
 import { TooltipProvider } from '@/components/ui/tooltip.tsx'
-import {useEffect} from "react";
+import { useEffect } from 'react'
 
 //  跟路由 所有路由的入口
 

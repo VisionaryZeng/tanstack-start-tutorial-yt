@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { auth } from '@/lib/auth'
-import {
-  createTestUser,
-  signInTestUser,
-} from '@tests/helpers/auth'
+import { createTestUser, signInTestUser } from '@tests/helpers/auth'
 import { testDb } from '@tests/helpers/db.ts'
 import { TEST_PASSWORD } from '@tests/helpers/env-util.ts'
 

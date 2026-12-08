@@ -2,7 +2,6 @@ import type { APIRequestContext, Page } from '@playwright/test'
 import { randomUUIDWithoutHyphen } from '@tests/helpers/UUID-util.ts'
 import { TEST_PASSWORD } from '@tests/helpers/env-util.ts'
 
-
 /** 用接口创建用户。request fixture 的 cookie 与页面隔离，不会让页面变成已登录 */
 export async function seedUser(
   request: APIRequestContext,
