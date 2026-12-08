@@ -3,9 +3,9 @@ import { auth } from '@/lib/auth'
 import {
   createTestUser,
   signInTestUser,
-  TEST_PASSWORD,
 } from '@tests/helpers/auth'
 import { testDb } from '@tests/helpers/db.ts'
+import { TEST_PASSWORD } from '@tests/helpers/env-util.ts'
 
 // describe 是 Vitest 提供的分组函数：把若干个相关的测试用例（it）归到同一个名字下面。它本身不做任何断言，只负责组织和命名
 describe('注册', () => {
