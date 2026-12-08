@@ -1,8 +1,9 @@
-import { randomUUID } from 'node:crypto'
 import { auth } from '@/lib/auth'
+import { randomUUIDWithoutHyphen } from '@tests/helpers/UUID-util.ts'
+import { TEST_PASSWORD } from '@tests/helpers/env-util.ts'
 
-export const TEST_PASSWORD = process.env.TEST_PASSWORD as string
-const uniqueUserTestId = () => randomUUID().replaceAll('-', '')
+
+const uniqueUserTestId = () => randomUUIDWithoutHyphen()
 
 function toCookieHeaders(setCookies: string[]) {
   const cookie = setCookies.map((c) => c.split(';')[0]).join('; ')
