@@ -44,7 +44,10 @@ export function NavUser({ user }: NavUserProps) {
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
+          {/*
+            E2E测试用 data-testid 的定位是"没有可靠语义特征时的稳定锚点"，不限于隐藏元素，也不限于一个。
+          */}
+          <DropdownMenuTrigger asChild data-testid={'user-menu-trigger'}>
             <SidebarMenuButton
               size="lg"
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"

@@ -4,6 +4,7 @@ dist
 dist-ssr
 *.local
 .env
+.env.test
 .nitro
 .tanstack
 .wrangler
@@ -11,3 +12,6 @@ dist-ssr
 .vinxi
 __unconfig*
 todos.json
+playwright-report/
+test-results/
+tests/e2e/.auth/
