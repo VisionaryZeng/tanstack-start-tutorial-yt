@@ -18,6 +18,8 @@ export default defineConfig({
   fullyParallel: false,
   // 共用一个数据库，串行
   workers: 1,
+  // 一次性跑多个测试用例时，最多错3个就停止运行
+  maxFailures: 3,
   retries: 0,
   // 同时输出两种报告：终端里的列表，以及 HTML 报告（open: 'never' 表示跑完不自动打开浏览器）
   reporter: [['list'], ['html', { open: 'never' }]],

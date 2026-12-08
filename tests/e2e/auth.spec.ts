@@ -2,13 +2,13 @@ import { expect, test } from '@tests/e2e/fixtures.ts'
 import { loginViaApi, seedUser } from '@tests/helpers/seed'
 import {
   errorToast,
-  gotoAndWaitHydrated,
+  gotoReady,
   loginViaUI,
   logout,
   signUpViaUI,
   userMenuTrigger,
 } from './pages'
-import { TEST_PASSWORD } from '@tests/helpers/env-util.ts'
+import { TEST_PASSWORD, TEST_WRONG_PASSWORD } from '@tests/helpers/env-util.ts'
 
 const PROTECTED_ROUTES = [
   '/dashboard',
@@ -79,7 +79,7 @@ test.describe('登录', () => {
   }) => {
     const { email } = await seedUser(request, baseURL!)
 
-    await loginViaUI(page, { email, password: 'wrong-password-1' })
+    await loginViaUI(page, { email, password: TEST_WRONG_PASSWORD })
 
     await expect(errorToast(page)).toBeVisible()
     await expect(page).toHaveURL(/\/login/)
@@ -100,7 +100,7 @@ test.describe('登录', () => {
 test.describe('受保护页面', () => {
   for (const route of PROTECTED_ROUTES) {
     test(`未登录访问 ${route} 被重定向到登录页`, async ({ page }) => {
-      await gotoAndWaitHydrated(page, route)
+      await gotoReady(page, route)
       await expect(page).toHaveURL(/\/login/)
     })
   }
@@ -110,7 +110,7 @@ test.describe('受保护页面', () => {
     await loginViaApi(page, baseURL!, email, password)
 
     for (const route of PROTECTED_ROUTES) {
-      await gotoAndWaitHydrated(page, route)
+      await gotoReady(page, route)
       await expect(page).not.toHaveURL(/\/login/)
     }
   })
@@ -127,12 +127,12 @@ test.describe('登出', () => {
     })
     await loginViaApi(page, baseURL!, email, password)
 
-    await gotoAndWaitHydrated(page,'/dashboard')
+    await page.goto('/dashboard')
     await expect(userMenuTrigger(page)).toBeVisible()
 
     await logout(page)
 
-    await gotoAndWaitHydrated(page,'/dashboard')
+    await page.goto('/dashboard')
     await expect(page).toHaveURL(/\/login/)
   })
 })
