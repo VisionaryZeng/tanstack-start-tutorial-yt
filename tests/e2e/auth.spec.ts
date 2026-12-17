@@ -127,12 +127,12 @@ test.describe('登出', () => {
     })
     await loginViaApi(page, baseURL!, email, password)
 
-    await page.goto('/dashboard')
+    await gotoReady(page, '/dashboard')
     await expect(userMenuTrigger(page)).toBeVisible()
 
     await logout(page)
 
-    await page.goto('/dashboard')
+    await gotoReady(page, '/dashboard')
     await expect(page).toHaveURL(/\/login/)
   })
 })
