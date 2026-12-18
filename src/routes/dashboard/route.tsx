@@ -6,7 +6,7 @@ import {
 } from '@/components/ui/sidebar.tsx'
 import { AppSidebar } from '@/components/app-sidebar.tsx'
 import { Separator } from '@/components/ui/separator.tsx'
-import { getSessionFn } from '@/data/session.ts'
+import { getSessionFn } from '@/functions/session.ts'
 
 export const Route = createFileRoute('/dashboard')({
   component: RouteComponent,
