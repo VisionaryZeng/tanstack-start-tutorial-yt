@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from '@/components/ui/select.tsx'
 import { itemsSearchSchema } from '@/schemas/item.ts'
+import { filterItems } from '@/lib/itemFilters.ts'
 import { Suspense, use, useEffect, useState } from 'react'
 import type { ItemsSearch } from '@/lib/types.ts'
 import {
@@ -45,15 +46,7 @@ function ItemsList({
   const items = use(data)
 
   // 前端过滤
-  const filteredItem = items.filter((item) => {
-    const matchQuery =
-      q === '' ||
-      item.title?.toLowerCase().includes(q.toLowerCase()) ||
-      item.tags.some((tag) => tag.toLowerCase().includes(q.toLowerCase()))
-
-    const matchStatus = status === 'all' || item.status === status
-    return matchQuery && matchStatus
-  })
+  const filteredItem = filterItems(items, { q, status })
 
   // 数据友好提示
   if (filteredItem.length === 0) {
