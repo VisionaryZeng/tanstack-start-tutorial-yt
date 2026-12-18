@@ -2,9 +2,9 @@ name: CodeQL
 
 on:
   pull_request:
-    branches: [main, test-github-actions]
+    branches: [main]
   push:
-    branches: [main, test-github-actions]
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '0 3 * * 1'
