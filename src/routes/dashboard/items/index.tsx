@@ -4,7 +4,7 @@ import {
   Link,
   useNavigate,
 } from '@tanstack/react-router'
-import { getItemsFn } from '@/data/items.ts'
+import { getItemsFn } from '@/functions/items.ts'
 import { Card, CardHeader, CardTitle } from '@/components/ui/card.tsx'
 import { Copy, Inbox } from 'lucide-react'
 import { Button } from '@/components/ui/button.tsx'

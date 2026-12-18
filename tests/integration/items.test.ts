@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { isNotFound, isRedirect } from '@tanstack/react-router'
-import { getItemByIdFn, getItemsFn } from '@/data/items.ts'
+import { getItemByIdFn, getItemsFn } from '@/functions/items.ts'
 import { authMiddleware } from '@/middlewares/auth.ts'
 import { itemsSearchSchema } from '@/schemas/item.ts'
 import { ItemStatus } from '@/generated/prisma/enums.ts'
@@ -347,7 +347,7 @@ describe('文章详情 getItemByIdFn', () => {
 
 describe('路由请求中间件 authMiddleware', () => {
   const callAuthMiddleware = (path: string, headers = requestState.headers) => {
-    // 真实运行时 getRequestHeaders() 读的就是当前请求的请求头
+    // 中间件直接从 request.headers 读取当前请求的请求头
     setRequestHeaders(headers)
     const request = new Request(`http://localhost${path}`, { headers })
     const next = vi.fn(async (_ctx?: unknown) => new Response('ok'))

@@ -10,7 +10,10 @@ import {
   User,
 } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button.tsx'
-import { getItemByIdFn, saveSummaryAndGenerateTagsFn } from '@/data/items.ts'
+import {
+  getItemByIdFn,
+  saveSummaryAndGenerateTagsFn,
+} from '@/functions/items.ts'
 import { useEffect, useState } from 'react'
 import {
   Collapsible,

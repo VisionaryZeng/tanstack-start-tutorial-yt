@@ -1,0 +1,140 @@
+my-tanstack-app/
+│
+├── public/                         # 静态资源
+│   ├── images/
+│   ├── icons/
+│   ├── fonts/
+│   └── favicon.ico
+│
+├── src/
+│   │
+│   ├── routes/                     # 路由层
+│   │   ├── __root.tsx              # 根路由、HTML 文档结构
+│   │   ├── index.tsx               # 首页 /
+│   │   ├── login.tsx               # 登录页面
+│   │   ├── register.tsx            # 注册页面
+│   │   │
+│   │   ├── dashboard.tsx           # 后台布局
+│   │   ├── dashboard.index.tsx     # 后台首页
+│   │   ├── dashboard.products.tsx  # 商品列表
+│   │   ├── dashboard.orders.tsx    # 订单列表
+│   │   │
+│   │   ├── products.tsx            # 商品模块布局
+│   │   ├── products.index.tsx      # 商品列表页面
+│   │   ├── products.$productId.tsx # 商品详情页面
+│   │   │
+│   │   └── api/                    # HTTP API 路由 给第三方调用或调用第三方的API接口
+│   │       └── webhooks/
+│   │           └── payment.ts      # 支付平台 Webhook
+│   │
+│   ├── components/                 # 全局公共组件
+│   │   ├── ui/                     # 基础 UI 组件
+│   │   │   ├── button.tsx
+│   │   │   ├── input.tsx
+│   │   │   ├── dialog.tsx
+│   │   │   └── dropdown.tsx
+│   │   │
+│   │   ├── layout/                 # 全局布局组件
+│   │   │   ├── header.tsx
+│   │   │   ├── footer.tsx
+│   │   │   ├── sidebar.tsx
+│   │   │   └── navigation.tsx
+│   │   │
+│   │   └── common/                 # 其他通用组件
+│   │
+│   ├── features/                   # 业务功能模块
+│   │   │
+│   │   ├── auth/                   # 身份认证
+│   │   │   ├── components/
+│   │   │   ├── schemas/            # 身份数据校验规则
+│   │   │   ├── auth.functions.ts   # 参数格式校验 调用 server.ts
+│   │   │   ├── auth.server.ts      # 实现完整的身份业务逻辑
+│   │   │   └── auth.types.ts       # 身份类型
+│   │   │
+│   │   ├── users/                  # 用户管理
+│   │   │   ├── components/
+│   │   │   ├── schemas/
+│   │   │   ├── users.functions.ts
+│   │   │   ├── users.server.ts
+│   │   │   └── users.types.ts
+│   │   │
+│   │   ├── products/               # 商品管理
+│   │   │   ├── components/
+│   │   │   ├── schemas/
+│   │   │   ├── products.functions.ts
+│   │   │   ├── products.server.ts
+│   │   │   └── products.types.ts
+│   │   │
+│   │   ├── orders/                 # 订单管理
+│   │   │   ├── components/
+│   │   │   ├── schemas/
+│   │   │   ├── orders.functions.ts
+│   │   │   ├── orders.server.ts
+│   │   │   └── orders.types.ts
+│   │   │
+│   │   └── payments/               # 支付管理
+│   │       ├── components/
+│   │       ├── schemas/
+│   │       ├── payments.functions.ts
+│   │       └── payments.server.ts
+│   │
+│   ├── db/                         # 数据库连接与定义
+│   │   ├── index.server.ts         # 数据库实例
+│   │   ├── schema/                 # 数据库 Schema
+│   │   │   ├── users.ts
+│   │   │   ├── products.ts
+│   │   │   └── orders.ts
+│   │   └── seed.ts                 # 初始数据
+│   │
+│   ├── lib/                        # 全局基础工具
+│   │   ├── utils.ts
+│   │   ├── constants.ts
+│   │   ├── env.server.ts
+│   │   └── logger.server.ts
+│   │
+│   ├── hooks/                      # 全局 React Hooks
+│   │   ├── use-debounce.ts
+│   │   └── use-media-query.ts
+│   │
+│   ├── styles/                     # 样式文件
+│   │   ├── app.css
+│   │   └── themes.css
+│   │
+│   ├── types/                      # 全局类型定义
+│   │   └── index.ts
+│   │
+│   ├── router.tsx                  # Router 配置
+│   ├── routeTree.gen.ts            # 自动生成的路由树
+│   ├── start.ts                    # Start 全局配置（可选）
+│   ├── server.ts                   # 自定义服务端入口（可选）
+│   └── client.tsx                  # 自定义客户端入口（可选）
+│
+├── prisma/                         # 或 drizzle/
+│   ├── schema.prisma
+│   └── migrations/
+│
+├── tests/                          # 测试
+│   ├── unit/
+│   ├── integration/
+│   └── e2e/
+│
+├── scripts/                        # 自动化脚本
+│   ├── seed.ts
+│   └── cleanup.ts
+│
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── audit.yml
+│
+├── .env                            # 环境变量
+├── .env.example                    # 环境变量模板
+├── .gitignore
+├── .prettierrc
+├── eslint.config.js
+├── package.json
+├── pnpm-lock.yaml
+├── tsconfig.json
+├── vite.config.ts
+├── README.md
+└── Dockerfile                      # 可选
